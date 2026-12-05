@@ -1,0 +1,516 @@
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #121212;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+    height: 210px;
+    background-image: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url('./assets/header-background.jpg');
+
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-content {
+    width: 85%;
+    max-width: 850px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-content h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 0;
+}
+
+.header-content a {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.header-content a:hover {
+    color: #d1d5db;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+main {
+    width: 85%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   SEARCH BAR
+============================== */
+
+#search-form {
+    display: flex;
+    position: relative;
+    margin-top: -22px;
+    height: 44px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #ffffff;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+#search-form::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 18px;
+    height: 18px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+#movie-title {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    padding: 10px 15px 10px 42px;
+
+    font-size: 14px;
+    color: #374151;
+    background-color: transparent;
+}
+
+#movie-title::placeholder {
+    color: #6b7280;
+}
+
+#search-form:focus-within {
+    border-color: #6b7280;
+}
+
+#submitBTN {
+    width: 115px;
+
+    border: none;
+    border-left: 1px solid #d1d5db;
+
+    background-color: #f9fafb;
+    color: #374151;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background-color 0.2s;
+}
+
+#submitBTN:hover {
+    background-color: #e5e7eb;
+}
+
+#submitBTN:active {
+    background-color: #d1d5db;
+}
+
+
+/* ==============================
+   MOVIE RESULTS
+============================== */
+
+#movie-results {
+    margin-top: 35px;
+    padding-bottom: 30px;
+}
+
+#movie-container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==============================
+   INDIVIDUAL MOVIE CARD
+============================== */
+
+.movie-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 22px 0;
+
+    border-bottom: 1.5px solid #e5e7eb;
+}
+
+.movie-card:last-child {
+    border-bottom: none;
+}
+
+
+/* ==============================
+   MOVIE POSTER
+============================== */
+
+.movie-poster {
+    width: 105px;
+    height: 158px;
+
+    object-fit: cover;
+    flex-shrink: 0;
+
+    border-radius: 4px;
+    background-color: #e5e7eb;
+}
+
+
+/* ==============================
+   MOVIE DETAILS
+============================== */
+
+.movie-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 158px;
+    gap: 10px;
+}
+
+
+/* ==============================
+   MOVIE TITLE AND RATING
+============================== */
+
+.movie-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.movie-heading h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.movie-rating {
+    font-size: 12px;
+    font-weight: 500;
+    color: #111827;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   RUNTIME, GENRE AND WATCHLIST
+============================== */
+
+.movie-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    font-size: 12px;
+    color: #111827;
+}
+
+.movie-info span {
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   WATCHLIST BUTTON
+============================== */
+
+.watchlist-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 4px;
+
+    padding: 4px 6px;
+
+    background-color: transparent;
+    color: #111827;
+
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: background-color 0.2s;
+}
+
+.watchlist-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.watchlist-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* ==============================
+   MOVIE DESCRIPTION
+============================== */
+
+.movie-plot {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: #6b7280;
+    margin: 0;
+
+    overflow-wrap: break-word;
+}
+
+
+/* ==============================
+   EMPTY AND ERROR STATES
+============================== */
+
+.empty-state,
+.error-message,
+.loading-message {
+    min-height: 350px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #9ca3af;
+    gap: 10px;
+}
+
+.empty-state p,
+.error-message p,
+.loading-message p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.empty-state a {
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.empty-state a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 600px) {
+
+    header {
+        height: 190px;
+    }
+
+    .header-content,
+    main {
+        width: 85%;
+    }
+
+    .header-content h1 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+    }
+
+    .header-content a {
+        font-size: 12px;
+    }
+
+    .movie-card {
+        gap: 18px;
+        padding: 20px 0;
+    }
+
+    .movie-poster {
+        width: 90px;
+        height: 135px;
+    }
+
+    .movie-details {
+        min-height: 135px;
+        gap: 8px;
+    }
+
+    .movie-heading h3 {
+        font-size: 16px;
+    }
+
+    .movie-info {
+        font-size: 11px;
+        gap: 10px;
+    }
+
+    .movie-plot {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    #submitBTN {
+        width: 100px;
+    }
+}
+
+
+/* ==============================
+   SMALL MOBILE DEVICES
+============================== */
+
+@media (max-width: 380px) {
+
+    .header-content,
+    main {
+        width: 90%;
+    }
+
+    .header-content h1 {
+        font-size: 28px;
+    }
+
+    .movie-card {
+        gap: 12px;
+    }
+
+    .movie-poster {
+        width: 75px;
+        height: 113px;
+    }
+
+    .movie-heading h3 {
+        font-size: 15px;
+    }
+
+    .movie-plot {
+        font-size: 12px;
+    }
+
+    #submitBTN {
+        width: 80px;
+    }
+}
+
+
+/* ==============================
+   DESKTOP RESPONSIVENESS
+============================== */
+
+@media (min-width: 900px) {
+
+    header {
+        height: 260px;
+    }
+
+    .header-content h1 {
+        font-size: 50px;
+    }
+
+    .movie-poster {
+        width: 120px;
+        height: 180px;
+    }
+
+    .movie-details {
+        min-height: 180px;
+    }
+
+    .movie-heading h3 {
+        font-size: 21px;
+    }
+
+    .movie-info {
+        font-size: 13px;
+    }
+
+    .movie-plot {
+        font-size: 15px;
+    }
+}
