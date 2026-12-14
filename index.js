@@ -1,3 +1,4 @@
+import { esc, posterUrl } from "./escape.js"
 apiKey=''  
 
 document.getElementById("search-form").addEventListener("submit", function (e) {
@@ -19,7 +20,7 @@ document.getElementById("search-form").addEventListener("submit", function (e) {
             if (data.Response === 'False') {
 
                 document.getElementById("movie-container").innerHTML = `
-                    <h2 class="error">${data.Error}</h2>
+                    <h2 class="error">${esc(data.Error)}</h2>
                 `;
 
             } else {
@@ -31,7 +32,7 @@ document.getElementById("search-form").addEventListener("submit", function (e) {
                     const movieID = data.Search[i].imdbID;
 
                     // Second API request: Retrieve detailed movie information
-                    const response = await fetch(`https://www.omdbapi.com/?apikey=${apiKey}&i=${movieID}`);
+                    const response = await fetch(`https://www.omdbapi.com/?apikey=${apiKey}&i=${encodeURIComponent(movieID)}`);
 
                     // Convert the API response into a JavaScript object
                     const movieData = await response.json();
@@ -49,8 +50,8 @@ document.getElementById("search-form").addEventListener("submit", function (e) {
 
                             <div class="movie-poster-container">
                                 <img
-                                    src="${movieData.Poster}"
-                                    alt="${movieData.Title}"
+                                    src="${posterUrl(movieData.Poster)}"
+                                    alt="${esc(movieData.Title)}"
                                     class="movie-poster"
                                 >
                             </div>
@@ -59,40 +60,40 @@ document.getElementById("search-form").addEventListener("submit", function (e) {
 
                                 <div class="movie-header">
                                     <h3 class="movie-title">
-                                        ${movieData.Title}
+                                        ${esc(movieData.Title)}
                                     </h3>
 
                                     <span class="movie-imdbRating">
-                                        ⭐ ${movieData.imdbRating}
+                                        ⭐ ${esc(movieData.imdbRating)}
                                     </span>
                                 </div>
 
                                 <div class="movie-info">
 
                                     <span class="movie-year">
-                                        ${movieData.Released}
+                                        ${esc(movieData.Released)}
                                     </span>
 
                                     <span class="movie-runtime">
-                                        ${movieData.Runtime}
+                                        ${esc(movieData.Runtime)}
                                     </span>
 
                                     <span class="movie-genre">
-                                        ${movieData.Genre}
+                                        ${esc(movieData.Genre)}
                                     </span>
 
                                 </div>
 
                                 <div class="movie-description">
                                     <p class="movie-plot">
-                                        ${movieData.Plot}
+                                        ${esc(movieData.Plot)}
                                     </p>
                                 </div>
 
                                 <div class="movie-actions">
                                     <button
                                         class="watchlist-btn"
-                                        data-id="${movieData.imdbID}"
+                                        data-id="${esc(movieData.imdbID)}"
                                         type="button"
                                     >
                                         + Watchlist

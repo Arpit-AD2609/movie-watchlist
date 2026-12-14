@@ -1,3 +1,4 @@
+import { esc, posterUrl } from "./escape.js"
 
 // API key for OMDb API
 const apiKey = '';
@@ -53,7 +54,7 @@ async function displayWatchlist() {
 
             // Fetch movie details using the IMDb ID
             const response = await fetch(
-                `https://www.omdbapi.com/?apikey=${apiKey}&i=${movieID}`
+                `https://www.omdbapi.com/?apikey=${apiKey}&i=${encodeURIComponent(movieID)}`
             );
 
             // Check whether the HTTP request succeeded
@@ -80,8 +81,8 @@ async function displayWatchlist() {
                     <div class="movie-poster-container">
 
                         <img
-                            src="${movieData.Poster}"
-                            alt="${movieData.Title}"
+                            src="${posterUrl(movieData.Poster)}"
+                            alt="${esc(movieData.Title)}"
                             class="movie-poster"
                         >
 
@@ -92,11 +93,11 @@ async function displayWatchlist() {
                         <div class="movie-header">
 
                             <h3 class="movie-title">
-                                ${movieData.Title}
+                                ${esc(movieData.Title)}
                             </h3>
 
                             <span class="movie-imdbRating">
-                                ⭐ ${movieData.imdbRating}
+                                ⭐ ${esc(movieData.imdbRating)}
                             </span>
 
                         </div>
@@ -104,15 +105,15 @@ async function displayWatchlist() {
                         <div class="movie-info">
 
                             <span class="movie-year">
-                                ${movieData.Released}
+                                ${esc(movieData.Released)}
                             </span>
 
                             <span class="movie-runtime">
-                                ${movieData.Runtime}
+                                ${esc(movieData.Runtime)}
                             </span>
 
                             <span class="movie-genre">
-                                ${movieData.Genre}
+                                ${esc(movieData.Genre)}
                             </span>
 
                         </div>
@@ -120,7 +121,7 @@ async function displayWatchlist() {
                         <div class="movie-description">
 
                             <p class="movie-plot">
-                                ${movieData.Plot}
+                                ${esc(movieData.Plot)}
                             </p>
 
                         </div>
@@ -129,7 +130,7 @@ async function displayWatchlist() {
 
                             <button
                                 class="watchlist-btn remove-btn"
-                                data-id="${movieData.imdbID}"
+                                data-id="${esc(movieData.imdbID)}"
                                 type="button"
                             >
                                 − Remove from Watchlist
