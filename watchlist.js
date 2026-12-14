@@ -1,7 +1,7 @@
 import { esc, posterUrl } from "./escape.js"
+import { apiKey } from "./config.js"
 
 // API key for OMDb API
-const apiKey = '';
 
 // Retrieve the saved IMDb IDs from localStorage
 let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];

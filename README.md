@@ -320,3 +320,9 @@ The project is being actively improved with a focus on performance, security, ma
 **Arpit Devashetti**
 
 [GitHub](https://github.com/Arpit-AD2609)
+
+## Configuration
+
+Copy `.env.example` to `.env.local` and set `VITE_OMDB_API_KEY` to your OMDb key. On Vercel,
+set the same variable in the project settings. OMDb is called from the browser, so the key is
+visible in the built page: use a free key.

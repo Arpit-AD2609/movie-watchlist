@@ -1,5 +1,5 @@
 import { esc, posterUrl } from "./escape.js"
-apiKey=''  
+import { apiKey } from "./config.js"
 
 document.getElementById("search-form").addEventListener("submit", function (e) {
 
